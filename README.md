@@ -72,4 +72,4 @@ They use a pretend phone, so nothing needs to be plugged in.
 [Allen Joseph](https://allenjosephaj.com). I build small, useful apps and post about them on X: [@allenjosephaj](https://x.com/allenjosephaj). If this tidied your phone, a star helps other people find it, and you can [buy me a coffee](https://buymeacoffee.com/allenjosephaj).
 
 ## Credits and licence
-All the hard work of talking to the iPhone is done by [pymobiledevice3](https://github.com/doronz88/pymobiledevice3). This project is GPL-3.0-or-later, see [LICENSE](LICENSE). Inspired by [CleanYourTV](https://github.com/Gathin23/cleanyourtv). App names and icons on the website and share image belong to their owners and are only examples. Not affiliated with Apple or any of them.
+All the hard work of talking to the iPhone is done by [pymobiledevice3](https://github.com/doronz88/pymobiledevice3). This project is GPL-3.0-or-later, see [LICENSE](LICENSE). App names and icons on the website and share image belong to their owners and are only examples. Not affiliated with Apple or any of them.
