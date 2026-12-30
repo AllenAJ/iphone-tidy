@@ -1,6 +1,6 @@
 # iphone-tidy
 
-![Before: scattered apps and folders. After: daily apps and four clear folders](docs/card.png)
+![Before: scattered apps and folders. After: daily apps and eight clear folders](docs/card.png)
 
 **[See it move](https://allenaj.github.io/iphone-tidy/)**
 
@@ -69,4 +69,4 @@ uv run --with pytest --with pymobiledevice3==11.84.0 pytest
 They use a pretend phone, so nothing needs to be plugged in.
 
 ## Credits and licence
-All the hard work of talking to the iPhone is done by [pymobiledevice3](https://github.com/doronz88/pymobiledevice3). This project is GPL-3.0-or-later, see [LICENSE](LICENSE). Icons on the website are from [Tabler](https://tabler.io/icons) (MIT). Inspired by [CleanYourTV](https://github.com/Gathin23/cleanyourtv). Not affiliated with Apple.
+All the hard work of talking to the iPhone is done by [pymobiledevice3](https://github.com/doronz88/pymobiledevice3). This project is GPL-3.0-or-later, see [LICENSE](LICENSE). Inspired by [CleanYourTV](https://github.com/Gathin23/cleanyourtv). App names and icons on the website and share image belong to their owners and are only examples. Not affiliated with Apple or any of them.
