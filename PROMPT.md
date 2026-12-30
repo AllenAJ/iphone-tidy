@@ -1,0 +1,1 @@
+Tidy my iPhone's Home Screen with https://github.com/AllenAJ/iphone-tidy. Clone it, read CLAUDE.md and follow its steps. My iPhone is plugged in and unlocked. Back up my layout first, ask me which apps I use every day, and show me your plan before you move anything.

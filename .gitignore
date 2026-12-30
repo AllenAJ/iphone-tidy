@@ -1,0 +1,8 @@
+# These list every app on your phone. Keep them private.
+backups/
+*.plist
+*.json
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store

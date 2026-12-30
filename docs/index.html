@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iphone-tidy: tidy your iPhone Home Screen with Claude Code</title>
+<meta name="description" content="Plug in your iPhone and let your coding assistant sort the Home Screen into folders that make sense. No jailbreak, nothing installed on the phone, and one command puts it back.">
+<meta property="og:title" content="Five messy pages. Now two.">
+<meta property="og:description" content="Tidy your iPhone Home Screen with Claude Code, over a USB cable. Free and open source.">
+<meta property="og:image" content="https://allenaj.github.io/iphone-tidy/card.png">
+<meta property="og:url" content="https://allenaj.github.io/iphone-tidy/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f4fd8'/%3E%3Cg fill='%23fff'%3E%3Crect x='7' y='7' width='8' height='8' rx='2.4'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2.4'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2.4'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2.4' fill='%23ffc24b'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#141a2b;--soft:#4d566d;--line:#d6dbe8;--blue:#1f4fd8;--on-blue:#fff;--code:#141a2b;--code-ink:#e6eaf6;--ok:#8fe0b0;
+--head:"Bricolage Grotesque",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1320;--card:#191f30;--ink:#eef1fa;--soft:#aab3ca;--line:#2d3650;--blue:#8fadff;--on-blue:#0f1320;--code:#090c15}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--blue)}h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,82px);font-weight:700;letter-spacing:-.035em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.025em}h3{font-size:20px;font-weight:700}
+p{margin:0;text-wrap:pretty}.soft{color:var(--soft)}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:20px}
+.logo{font:700 20px var(--head);color:var(--ink);text-decoration:none;padding:10px 0}
+nav{display:flex;gap:22px}nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-size:16px}nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;border:1.5px solid var(--blue);background:var(--blue);color:var(--on-blue);font:600 16px var(--body);text-decoration:none;cursor:pointer;transition:transform .12s ease-out}
+.btn:active{transform:scale(.97)}.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:14px}
+.hero{display:grid;grid-template-columns:1fr 340px;gap:56px;align-items:center;padding-block:36px 88px}
+.hero p{font-size:20px;max-width:30em;margin:24px 0 30px}.row{display:flex;flex-wrap:wrap;gap:12px}
+.small{font-size:15px}.stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+.phone{position:relative;width:300px;height:640px;border-radius:50px;overflow:hidden;background:linear-gradient(165deg,#2c63e8,#5a86ee 45%,#ffb35c 115%);box-shadow:0 0 0 9px #10131c,0 0 0 11px #3a4054,0 28px 50px -18px rgba(20,30,70,.45);color:#fff;user-select:none}
+.island{position:absolute;top:12px;left:105px;width:90px;height:26px;border-radius:14px;background:#10131c}
+.t{position:absolute;left:0;top:0;width:48px;height:48px;transform-origin:0 0;transition:transform .75s cubic-bezier(.3,.9,.3,1)}
+.t .i{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}
+.t svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t.f .i{background:rgba(255,255,255,.34)}
+.t b{position:absolute;top:51px;left:-10px;width:68px;text-align:center;font:500 10.5px/1.2 var(--body);transition:opacity .25s}.t.mini b{opacity:0}.t.mini{z-index:2}
+.dots{position:absolute;top:535px;left:0;right:0;display:flex;justify-content:center;gap:7px}.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.5);transition:opacity .3s}.dots i:first-child{background:#fff}
+.tidy .dots i:nth-child(n+3){opacity:0;display:none}
+.dock{position:absolute;left:12px;right:12px;bottom:12px;height:74px;border-radius:36px;background:rgba(255,255,255,.28)}
+section{padding-block:76px;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+ol{list-style:none;margin:32px 0 28px;padding:0;counter-reset:s}ol li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-top:1px solid var(--line)}
+ol li::before{content:counter(s);font:700 26px/1.1 var(--head);color:var(--blue)}ol p{color:var(--soft);margin-top:4px}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;overflow-wrap:anywhere}.prompt p{margin:0 0 18px}
+pre{margin:18px 0 0;background:var(--code);color:var(--code-ink);border-radius:18px;padding:22px;font:14px/1.75 var(--mono);white-space:pre-wrap}pre em{font-style:normal;color:var(--ok)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 56px;margin-top:36px}.facts p{color:var(--soft);margin-top:6px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:18px 0;font-weight:600}details p{padding:0 0 20px;color:var(--soft);max-width:44em}
+.qa{margin-top:32px}footer{border-top:1px solid var(--line);padding-block:32px 48px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:44px}.hero{padding-top:20px}.facts{grid-template-columns:1fr}section{padding-block:56px}nav .opt{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-message" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 9h8" /><path d="M8 13h6" /><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12" /></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M15 8h.01" /><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12" /><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" /><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /><path d="M3 7l9 6l9 -6" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" /><path d="M11 15h1" /><path d="M12 15v3" /></symbol><symbol id="i-music" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M9 17v-13h10v13" /><path d="M9 8h10" /></symbol><symbol id="i-notes" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 5a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -14" /><path d="M9 7l6 0" /><path d="M9 11l6 0" /><path d="M9 15l4 0" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 7v5l3 3" /></symbol><symbol id="i-player-play" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M7 4v16l13 -8l-13 -8" /></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7h-3l2 -7h-4l-2 2h-3l2 -4l-2 -4h3l2 2h4l-2 -7h3l4 7" /></symbol><symbol id="i-car" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></symbol><symbol id="i-train" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M21 13c0 -3.87 -3.37 -7 -10 -7h-8" /><path d="M3 15h16a2 2 0 0 0 2 -2" /><path d="M3 6v5h17.5" /><path d="M3 11v4" /><path d="M8 11v-5" /><path d="M13 11v-4.5" /><path d="M3 19h18" /></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M22 17v-3h-20" /><path d="M2 8v9" /><path d="M12 14h10v-2a3 3 0 0 0 -3 -3h-7v5" /></symbol><symbol id="i-map" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" /><path d="M9 4v13" /><path d="M15 7v13" /></symbol><symbol id="i-building-bank" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21l18 0" /><path d="M3 10l18 0" /><path d="M5 6l7 -3l7 3" /><path d="M4 10l0 11" /><path d="M20 10l0 11" /><path d="M8 14l0 3" /><path d="M12 14l0 3" /><path d="M16 14l0 3" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8" /><path d="M3 10l18 0" /><path d="M7 15l.01 0" /><path d="M11 15l2 0" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" /></symbol><symbol id="i-coin" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1" /><path d="M12 7v10" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" /><path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" /></symbol><symbol id="i-pizza" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 21.5c-3.04 0 -5.952 -.714 -8.5 -1.983l8.5 -16.517l8.5 16.517a19.09 19.09 0 0 1 -8.5 1.983" /><path d="M5.38 15.866a14.94 14.94 0 0 0 6.815 1.634a14.944 14.944 0 0 0 6.502 -1.479" /><path d="M13 11.01v-.01" /><path d="M11 14v-.01" /></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1" /><path d="M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /><path d="M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /><path d="M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5" /><path d="M16.746 16.726a3 3 0 1 0 .252 -5.555" /></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></symbol><symbol id="i-apple" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 11.319c0 3.102 .444 5.319 2.222 7.978c1.351 1.797 3.156 2.247 5.08 .988c.426 -.268 .97 -.268 1.397 0c1.923 1.26 3.728 .809 5.079 -.988c1.778 -2.66 2.222 -4.876 2.222 -7.977c0 -2.661 -1.99 -5.32 -4.444 -5.32c-1.267 0 -2.41 .693 -3.22 1.44a.5 .5 0 0 1 -.672 0c-.809 -.746 -1.953 -1.44 -3.22 -1.44c-2.454 0 -4.444 2.66 -4.444 5.319" /><path d="M7 12c0 -1.47 .454 -2.34 1.5 -3" /><path d="M12 7c0 -1.2 .867 -4 3 -4" /></symbol><symbol id="i-soup" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 11h16a1 1 0 0 1 1 1v.5c0 1.5 -2.517 5.573 -4 6.5v1a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-1c-1.687 -1.054 -4 -5 -4 -6.5v-.5a1 1 0 0 1 1 -1" /><path d="M12 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /><path d="M16 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /><path d="M8 4a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2" /></symbol><symbol id="i-device-gamepad-2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 5h3.5a5 5 0 0 1 0 10h-5.5l-4.015 4.227a2.3 2.3 0 0 1 -3.923 -2.035l1.634 -8.173a5 5 0 0 1 4.904 -4.019h3.4" /><path d="M14 15l4.07 4.284a2.3 2.3 0 0 0 3.925 -2.023l-1.6 -8.232" /><path d="M8 9v2" /><path d="M7 10h2" /><path d="M14 10h2" /></symbol><symbol id="i-movie" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12" /><path d="M8 4l0 16" /><path d="M16 4l0 16" /><path d="M4 8l4 0" /><path d="M4 16l4 0" /><path d="M4 12l16 0" /><path d="M16 8l4 0" /><path d="M16 16l4 0" /></symbol><symbol id="i-book" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0" /><path d="M3 6l0 13" /><path d="M12 6l0 13" /><path d="M21 6l0 13" /></symbol><symbol id="i-ball-football" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 7l4.76 3.45l-1.76 5.55h-6l-1.76 -5.55l4.76 -3.45" /><path d="M12 7v-4m3 13l2.5 3m-.74 -8.55l3.74 -1.45m-11.44 7.05l-2.56 2.95m.74 -8.55l-3.74 -1.45" /></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 21v-4a4 4 0 1 1 4 4h-4" /><path d="M21 3a16 16 0 0 0 -12.8 10.2" /><path d="M21 3a16 16 0 0 1 -10.2 12.8" /><path d="M10.6 9a9 9 0 0 1 4.4 4.4" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></symbol><symbol id="i-world" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></symbol><symbol id="i-messages" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" /><path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" /><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol></defs></svg>
+<div class="wrap"><header>
+<a class="logo" href="./">iphone-tidy</a>
+<nav aria-label="Main"><a class="opt" href="#start">Set up</a><a class="opt" href="#safe">Is it safe?</a><a href="https://github.com/AllenAJ/iphone-tidy">GitHub</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<h1>Five messy pages. Now two.</h1>
+<p class="soft">Plug in your iPhone and let your coding assistant sort the Home Screen into folders that make sense. No jailbreak, nothing installed on the phone, and one command puts it back.</p>
+<div class="row"><a class="btn" href="#start">Tidy my iPhone</a><a class="btn alt" href="https://github.com/AllenAJ/iphone-tidy">See the code</a></div>
+</div>
+<div class="stage">
+<div class="phone" id="phone" role="img" aria-label="Drawing of an iPhone Home Screen with scattered apps and folders all named Utilities"><div class="island"></div><div class="dots"><i></i><i></i><i></i><i></i><i></i></div><div class="dock"></div></div>
+<button class="btn alt" id="go" type="button">Tidy this one</button>
+</div>
+</div>
+
+<section id="start"><div class="two">
+<div><h2>Three steps. Your assistant does the sorting.</h2>
+<ol>
+<li><div><h3>Plug in your iPhone</h3><p>Use a USB cable. Unlock the phone and tap Trust if it asks.</p></div></li>
+<li><div><h3>Paste the prompt</h3><p>Into Claude Code, or another coding assistant that can run commands on your computer.</p></div></li>
+<li><div><h3>Say yes to the layout</h3><p>It backs up, shows you the plan, and only moves things once you agree.</p></div></li>
+</ol>
+<p class="small soft">You need <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, a free tool that fetches everything else. No assistant? <a href="https://github.com/AllenAJ/iphone-tidy#use-it-by-hand">Do it by hand</a> with five commands.</p></div>
+<div><div class="prompt"><p id="prompt">Tidy my iPhone's Home Screen with https://github.com/AllenAJ/iphone-tidy. Clone it, read CLAUDE.md and follow its steps. My iPhone is plugged in and unlocked. Back up my layout first, ask me which apps I use every day, and show me your plan before you move anything.</p><button class="btn" id="copy" type="button">Copy the prompt</button></div>
+<pre aria-label="Example session">Backed up your Home Screen
+5 pages, 26 folders, four named "Utilities"
+Here's a 2-page plan. OK to apply?
+<em>&gt; yes</em>
+Done. Read back from the phone
+and every icon is in place.</pre></div>
+</div></section>
+
+<section id="safe"><h2>Is it safe?</h2>
+<div class="facts">
+<div><h3>It only moves icons</h3><p>The tool has no code to delete apps or touch their data.</p></div>
+<div><h3>It backs up every time</h3><p>Before each change it saves an exact copy, and one command restores it.</p></div>
+<div><h3>It checks its own work</h3><p>It reads the layout back from the phone. If an icon is missing, it puts the old layout back.</p></div>
+<div><h3>It's open source</h3><p>One Python file you can read, built on <a href="https://github.com/doronz88/pymobiledevice3">pymobiledevice3</a>.</p></div>
+</div></section>
+
+<section><h2>Before you start</h2><div class="qa">
+<details><summary>Will it work on my iPhone?</summary><p>It's tested on one setup so far: an iPhone 14 Pro on iOS 26.6.2 with a Mac. Other iPhones may work. Run the check command first, which changes nothing, then <a href="https://github.com/AllenAJ/iphone-tidy/issues/new/choose">tell us how it went</a>.</p></details>
+<details><summary>Who sees my list of apps?</summary><p>The files stay on your computer. If you use an AI assistant, the company behind it will see your app names as part of the conversation. To avoid that, edit the file by hand.</p></details>
+<details><summary>Does it know which apps I use most?</summary><p>No. Screen Time isn't available over USB, so your assistant will ask you for your daily apps.</p></details>
+<details><summary>Is this an official Apple feature?</summary><p>No. It uses an interface Apple doesn't document, so have a recent iCloud backup before you start.</p></details>
+</div></section>
+</main>
+<footer><span>Made by <a href="https://allenjosephaj.com">Allen</a>. Inspired by <a href="https://cleanyour.tv">CleanYourTV</a>.</span><span>GPL-3.0. Not affiliated with Apple.</span></footer>
+</div>
+<script>
+const daily=[["Chat","message","#17935a"],["Photos","photo","#c2417c"],["Mail","mail","#1f4fd8"],["Calendar","calendar","#c8402f"],["Music","music","#7a3fd0"],["Notes","notes","#a86a00"],["Clock","clock","#262c3d"],["Videos","player-play","#c8402f"]],
+groups=[["Travel",[["Flights","plane"],["Taxi","car"],["Trains","train"],["Hotels","bed"],["Maps","map"]],"#0b7285"],
+["Money",[["Bank","building-bank"],["Cards","credit-card"],["Bills","receipt"],["Savings","coin"],["Wallet","wallet"]],"#17935a"],
+["Food","pizza coffee shopping-cart apple soup".split(" ").map((g,i)=>[["Pizza","Coffee","Grocery","Recipes","Dinner"][i],g]),"#b9540d"],
+["Play",[["Games","device-gamepad-2"],["Movies","movie"],["Books","book"],["Sports","ball-football"],["Drawing","brush"]],"#7a3fd0"]],
+dock=[["phone","#17935a"],["world","#1f4fd8"],["messages","#17935a"],["camera","#262c3d"]];
+const phone=document.getElementById("phone"),go=document.getElementById("go");
+const cell=n=>[26+(n%4)*66.5,56+Math.floor(n/4)*79];
+const make=(name,icon,color)=>{const e=document.createElement("div");e.className="t";e.innerHTML=(icon?`<div class="i" style="--c:${color}"><svg><use href="#i-${icon}"/></svg></div>`:'<div class="i"></div>')+`<b>${name}</b>`;phone.append(e);return e};
+const oldNames=["Utilities","Utilities","Folder","Utilities"],oldCell=[2,9,15,20];
+const folders=groups.map((g,k)=>{const e=make(oldNames[k]);e.classList.add("f");return e});
+const apps=[...daily.map((d,i)=>({e:make(...d),home:i})),...groups.flatMap((g,k)=>g[1].map((a,i)=>({e:make(a[0],a[1],g[2]),folder:k,slot:i})))];
+const free=[...Array(24).keys()].filter(n=>!oldCell.includes(n));
+const order=apps.map((_,i)=>i).sort((a,b)=>(a*11)%28-(b*11)%28);
+order.forEach((a,i)=>{apps[a].was=i<20?{cell:free[i]}:{folder:(i-20)%4,slot:Math.floor((i-20)/4)}});
+dock.forEach((d,i)=>{const e=make("",...d);e.style.transform=`translate(${27+i*66}px,567px)`});
+let tidy=false;
+function draw(){
+ const spot=k=>cell(tidy?8+k:oldCell[k]);
+ folders.forEach((e,k)=>{const[x,y]=spot(k);e.style.transform=`translate(${x}px,${y}px)`;e.querySelector("b").textContent=tidy?groups[k][0]:oldNames[k]});
+ apps.forEach(a=>{const p=tidy?(a.folder===undefined?{cell:a.home}:a):a.was;let x,y,s=1;
+  if(p.folder!==undefined){[x,y]=spot(p.folder);x+=5+(p.slot%3)*13.4;y+=5+Math.floor(p.slot/3)*13.4;s=.235}else[x,y]=cell(p.cell);
+  a.e.classList.toggle("mini",s<1);a.e.style.transform=`translate(${x}px,${y}px) scale(${s})`});
+ phone.classList.toggle("tidy",tidy);
+ phone.setAttribute("aria-label",tidy?"The same Home Screen with eight daily apps and four folders: Travel, Money, Food and Play":"Drawing of an iPhone Home Screen with scattered apps and folders all named Utilities");
+ go.textContent=tidy?"Put it back":"Tidy this one"}
+go.onclick=()=>{tidy=!tidy;draw()};if(location.hash==="#tidy")tidy=true;draw();
+document.getElementById("copy").onclick=async e=>{const b=e.currentTarget,p=document.getElementById("prompt");
+ try{await navigator.clipboard.writeText(p.textContent.trim());b.textContent="Copied"}catch{getSelection().selectAllChildren(p);b.textContent="Selected, now copy it"}
+ setTimeout(()=>b.textContent="Copy the prompt",2200)};
+</script>
+</body></html>
