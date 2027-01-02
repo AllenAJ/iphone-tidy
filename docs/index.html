@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafafc;--card:#fff;--ink:#12141c;--soft:#555b6b;--line:#e1e3ea;--blue:#0a5fe0;--on-blue:#fff;--code:#12141c;--code-ink:#eceef5;--dim:#949cb3;--glow:#dfe8ff;
+:root{--bg:#fafafc;--card:#fff;--ink:#12141c;--soft:#555b6b;--line:#e1e3ea;--blue:#0a5fe0;--on-blue:#fff;--code:#12141c;--code-ink:#eceef5;--dim:#949cb3;--glow:#dfe8ff;--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.500 4.800 9 10 3' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 --head:"Bricolage Grotesque",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 --paper:linear-gradient(178deg,#1b2a6b 0%,#4a4fb0 28%,#a765b8 50%,#f0848a 68%,#ffc182 84%,#ffd9a0 100%)}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0c11;--card:#16181f;--ink:#f3f4f8;--soft:#a9afbf;--line:#282b36;--blue:#7eaeff;--on-blue:#0b0c11;--code:#16181f;--glow:#182244}}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0c11;--card:#16181f;--ink:#f3f4f8;--soft:#a9afbf;--line:#282b36;--blue:#7eaeff;--on-blue:#0b0c11;--code:#16181f;--glow:#182244;--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.500 4.800 9 10 3' fill='none' stroke='%230b0c11' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
@@ -57,6 +57,15 @@ section{padding-block:104px}.lead{font-size:20px;color:var(--soft);max-width:34e
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
 .panel{border-radius:32px;min-height:380px;overflow:hidden;position:relative}
 pre{margin:0;font:15px/1.9 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.try{display:grid;grid-template-columns:minmax(0,1fr) 346px;gap:72px;align-items:center;margin-top:48px}
+.try .screen{position:relative;height:692px}.try .screen .rig{top:14px}.try .dots i{transition:opacity .3s}.try .tidy .dots i:nth-child(n+2){display:none}
+.step{min-height:560px;display:flex;flex-direction:column;justify-content:center}.step[hidden]{display:none}.step h3{font-size:30px;letter-spacing:-.025em;outline:0}.step>p{color:var(--soft);margin-top:8px}.step .row{margin-top:28px;align-items:center}
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 6px;margin-top:24px}
+.pick button{position:relative;min-width:0;border:0;background:none;padding:8px 2px 6px;border-radius:18px;color:var(--ink);font:500 13px/1.25 var(--body);cursor:pointer}
+.pick img{display:block;width:56px;height:56px;margin:0 auto 7px;border-radius:13px;background:var(--line);transition:transform .15s ease-out}.pick span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick button:active img{transform:scale(.94)}.pick [aria-pressed=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--blue)}
+.pick [aria-pressed=true]::after{content:"";position:absolute;top:3px;left:calc(50% + 15px);width:22px;height:22px;border-radius:50%;background:var(--blue) var(--tick) center/13px no-repeat;box-shadow:0 0 0 2px var(--card)}
+.plan{margin:22px 0 0;display:grid}.plan div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.plan dt{font-weight:600}.plan dd{margin:0;color:var(--soft)}
 .code{background:var(--code);color:var(--code-ink);padding:40px;display:flex;align-items:center}pre i{font-style:normal;color:var(--dim)}
 .open{background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;color:#fff}
 .open h3{font:600 28px var(--body)}.sheet{background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:36px;padding:26px 24px;display:grid;grid-template-columns:repeat(3,76px);gap:20px 12px;font:500 12.5px var(--body);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.3)}
@@ -72,21 +81,22 @@ ol li::before{content:counter(s);width:34px;height:34px;border-radius:9px;displa
 .qa{margin-top:36px}details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:18px}details p{padding:0 0 22px;color:var(--soft);max-width:44em}
 footer{border-top:1px solid var(--line);padding-block:32px 48px;font-size:15px;color:var(--soft);display:grid;gap:8px}
 @media (max-width:1100px){.hero{grid-template-columns:minmax(0,1fr);gap:40px}.hero::before{left:0;right:0;width:auto;top:300px}.stage{width:100%;max-width:580px;margin:0 auto}}
-@media (max-width:760px){.wrap{padding:0 22px}.pair,.steps,.facts{grid-template-columns:minmax(0,1fr)}.steps{gap:36px}section{padding-block:64px}nav .opt{display:none}.code{padding:28px 24px}pre{font-size:13.5px}.prompt{padding:26px}.maker{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px}.maker>img{width:112px;height:112px}.rig{zoom:.92}.stage{height:710px}}
+@media (max-width:1000px){.try{grid-template-columns:minmax(0,1fr);gap:44px}.step{min-height:0}.try.after{gap:28px}.try.after .screen{order:-1}.try .screen{width:346px;max-width:100%;margin:0 auto}}
+@media (max-width:760px){.try .screen{height:640px}.pick{grid-template-columns:repeat(4,minmax(0,1fr))}.pick button{font-size:12px;padding-inline:0}.step .btn{width:100%}.plan div{grid-template-columns:84px minmax(0,1fr)}.wrap{padding:0 22px}.pair,.steps,.facts{grid-template-columns:minmax(0,1fr)}.steps{gap:36px}section{padding-block:64px}nav .opt{display:none}.code{padding:28px 24px}pre{font-size:13.5px}.prompt{padding:26px}.maker{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px}.maker>img{width:112px;height:112px}.rig{zoom:.92}.stage{height:710px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="wrap"><header>
 <a class="logo" href="https://allenjosephaj.com/iphone-tidy">iphone-tidy</a>
-<nav aria-label="Main"><a class="opt" href="#start">Set up</a><a class="opt" href="#safe">Is it safe?</a><a href="https://github.com/AllenAJ/iphone-tidy">GitHub</a><a href="https://x.com/allenjosephaj">@allenjosephaj</a></nav>
+<nav aria-label="Main"><a class="opt" href="#try">Try it</a><a class="opt" href="#start">Set up</a><a class="opt" href="#safe">Is it safe?</a><a href="https://github.com/AllenAJ/iphone-tidy">GitHub</a><a href="https://x.com/allenjosephaj">@allenjosephaj</a></nav>
 </header>
 <main>
 <div class="hero">
 <div>
 <h1>Five messy pages. Now two.</h1>
 <p class="soft">Plug in your iPhone and let your coding assistant sort the Home Screen into folders that make sense. No jailbreak, nothing installed on the phone, and one command puts it back.</p>
-<div class="row"><a class="btn" href="#start">Tidy my iPhone</a><a class="btn alt" href="https://github.com/AllenAJ/iphone-tidy">See the code</a></div>
+<div class="row"><a class="btn" href="#start">Tidy my iPhone</a><a class="btn alt" href="#try">Try it without your phone</a></div>
 </div>
 <div class="stage" id="stage">
 <div class="rig" id="rig" role="img">
@@ -98,6 +108,21 @@ footer{border-top:1px solid var(--line);padding-block:32px 48px;font-size:15px;c
 <button class="btn alt" id="go" type="button">Tidy it</button>
 </div>
 </div>
+
+<section id="try"><h2>Try it on a <span style="white-space:nowrap">made-up</span> iPhone first.</h2>
+<p class="lead">Nothing to plug in or install. Pick the apps you'd use every day and see how this phone gets sorted.</p>
+<div class="try"><div>
+<div class="step" id="s1"><h3 tabindex="-1">Which apps do you open every day?</h3><p id="count" role="status">Pick up to 8.</p>
+<div class="pick" id="pick" role="group" aria-label="Your daily apps"></div>
+<div class="row"><button class="btn" id="show" type="button">Show me the plan</button></div></div>
+<div class="step" id="s2" hidden><h3 tabindex="-1">Here's the plan. Nothing has moved yet.</h3><dl class="plan" id="plan"></dl>
+<div class="row"><button class="btn" id="yes" type="button">Looks good, sort it</button><button class="btn alt" id="back" type="button">Change my apps</button></div></div>
+<div class="step" id="s3" hidden><h3 tabindex="-1">Sorted. Five pages are now one.</h3><p>Your daily apps are at the top and everything else is in a folder. This demo uses fixed folders. On your own iPhone, your assistant suggests them from the apps you have, and you can ask for changes.</p>
+<div class="row"><a class="btn" href="#start">Do this on my iPhone</a><button class="btn alt" id="undo" type="button">Put it back</button></div></div>
+<div class="step" id="s4" hidden><h3 tabindex="-1">Back to how it was.</h3><p>On a real iPhone that's one command too. The tool saves your old layout before it moves anything.</p>
+<div class="row"><button class="btn" id="again" type="button">Try different apps</button><a class="btn alt" href="#safe">Is it safe?</a></div></div>
+</div><div class="screen"><div class="rig" id="rig2" role="img"></div></div></div>
+</section>
 
 <section><h2>Your Home Screen, as a text file.</h2>
 <p class="lead">Move a line and the app moves with it. Your assistant edits the file, you approve it, and the whole layout goes back to the phone in one go.</p>
@@ -147,10 +172,11 @@ const A={"daily":[["WhatsApp","https://is1-ssl.mzstatic.com/image/thumb/Purple22
 const names=["Travel","Money","Food","Watch","Social","Health","Work","Shop"];
 const $=id=>document.getElementById(id),rig=$("rig"),go=$("go"),narrow=matchMedia("(max-width:760px)");
 const cell=n=>[22+(n%4)*74,62+Math.floor(n/4)*83];
-function tile(name,src){const e=document.createElement("div");e.className="t";
+function tile(name,src,to=rig){const e=document.createElement("div");e.className="t";
  if(src){const m=new Image;m.alt="";m.src=src;m.onerror=()=>m.removeAttribute("src");e.append(m)}else{const g=document.createElement("div");g.className="g";e.append(g)}
- const b=document.createElement("b");b.textContent=name;e.append(b);rig.append(e);return e}
+ const b=document.createElement("b");b.textContent=name;e.append(b);to.append(e);return e}
 const oldAt=[2,9,15,20],oldName=["Utilities","Utilities","Folder","Utilities"];
+const blank=[...rig.children].map(n=>n.cloneNode(true));
 const folders=names.map((n,k)=>tile(oldName[k]||n));
 const apps=[...A.daily.map((a,i)=>({e:tile(...a),home:i})),...names.flatMap((n,k)=>A[n].map((a,i)=>({e:tile(...a),folder:k,slot:i})))];
 const free=[...Array(24).keys()].filter(n=>!oldAt.includes(n));
@@ -173,6 +199,35 @@ function draw(){
 go.onclick=()=>{touched=true;tidy=!tidy;draw()};narrow.addEventListener("change",draw);
 if(location.hash==="#tidy")tidy=touched=true;draw();
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setTimeout(()=>{if(!touched){tidy=true;draw()}},2200);
+{// Try-it demo: a made-up phone, nothing is read from the visitor's device
+const rig2=$("rig2"),MAX=8,picks=[];rig2.append(...blank);const scr=rig2.querySelector(".phone");
+const sortTo={WhatsApp:"Social",Instagram:"Social",YouTube:"Watch",Gmail:"Work",Spotify:"Watch",Maps:"Travel",Claude:"Work",Notes:"Work"};
+const all=[...A.daily.map(a=>({n:a[0],src:a[1],f:sortTo[a[0]]})),...names.flatMap(f=>A[f].map(a=>({n:a[0],src:a[1],f})))];
+const fold=names.map((n,k)=>tile(oldName[k]||n,"",scr));all.forEach(a=>a.e=tile(a.n,a.src,scr));
+all.map((_,i)=>i).sort((a,b)=>(a*19)%48-(b*19)%48).forEach((a,i)=>all[a].was=i);
+A.dock.forEach((d,i)=>{tile("",d[1],scr).style.transform=`translate(${25+i*72}px,589px)`});
+const into=f=>all.filter(a=>a.f===f&&!picks.includes(a));let done=false;
+function paint(){const used=names.filter(f=>into(f).length),start=picks.length;
+ const at=k=>done?cell(start+used.indexOf(names[k])):cell(oldAt[k]??8+k);
+ fold.forEach((e,k)=>{const on=done?used.includes(names[k]):k<4;if(on){const[x,y]=at(k);e.style.transform=`translate(${x}px,${y}px)`}e.style.opacity=on?1:0;e.style.zIndex=1;e.lastChild.textContent=done?names[k]:oldName[k]||names[k]});
+ all.forEach((a,i)=>{let x,y,s=1,slot=-1,k;const w=a.was;
+  if(done){if(picks.includes(a))[x,y]=cell(picks.indexOf(a));else{k=names.indexOf(a.f);slot=into(a.f).indexOf(a)}}
+  else if(w<20)[x,y]=cell(free[w]);else if(w<32){k=(w-20)%4;slot=Math.floor((w-20)/4)}else[x,y]=[360+((w-32)%4)*74,62+Math.floor((w-32)/4)*83];
+  if(slot>=0){[x,y]=at(k);x+=6.5+slot%3*14.6;y+=6.5+Math.floor(slot/3)*14.6;s=.22}
+  a.e.classList.toggle("mini",s<1);a.e.style.transitionDelay=(i*13)%260+"ms";a.e.style.transform=`translate(${x}px,${y}px) scale(${s})`});
+ rig2.classList.toggle("tidy",done);
+ rig2.setAttribute("aria-label",done?`The made-up iPhone, sorted: ${picks.map(a=>a.n).join(", ")} at the top, then folders for ${used.join(", ")}`:"A made-up iPhone with five pages of scattered apps and three folders called Utilities")}
+function go2(n,focus=true){for(let i=1;i<5;i++)$("s"+i).hidden=i!==n;document.querySelector(".try").classList.toggle("after",n>2);if(focus)$("s"+n).querySelector("h3").focus({preventScroll:true})}
+const view=el=>{const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({block:r.height>innerHeight?"start":"center"})};
+const count=m=>$("count").textContent=m||(picks.length?`${picks.length} of ${MAX} picked.`:`Pick up to ${MAX}.`);
+[...all.slice(0,8),...names.flatMap(f=>all.filter(a=>a.f===f&&!sortTo[a.n]).slice(0,2))].forEach(a=>{const b=document.createElement("button"),m=new Image,t=document.createElement("span");
+ b.type="button";b.setAttribute("aria-pressed","false");m.alt="";m.src=a.src;m.onerror=()=>m.removeAttribute("src");t.textContent=a.n;b.append(m,t);
+ b.onclick=()=>{const i=picks.indexOf(a);if(i<0&&picks.length===MAX)return count(`That's ${MAX}. Unpick one to swap it.`);i<0?picks.push(a):picks.splice(i,1);b.setAttribute("aria-pressed",i<0);count()};$("pick").append(b)});
+$("show").onclick=()=>{if(!picks.length)return count("Pick at least one app first.");
+ $("plan").replaceChildren(...[["At the top",picks],...names.map(f=>[f,into(f)])].filter(r=>r[1].length).map(([h,l])=>{const d=document.createElement("div"),t=document.createElement("dt"),v=document.createElement("dd");t.textContent=h;v.textContent=l.map(a=>a.n).join(", ");d.append(t,v);return d}));go2(2);view($("s2"))};
+$("back").onclick=()=>{go2(1);view($("s1"))};$("again").onclick=()=>{go2(1);view($("s1"))};
+$("yes").onclick=()=>{done=true;go2(3);view(rig2);paint()};$("undo").onclick=()=>{done=false;go2(4);view(rig2);paint()};
+paint()}
 document.getElementById("copy").onclick=async e=>{const b=e.currentTarget,p=document.getElementById("prompt");
  try{await navigator.clipboard.writeText(p.textContent.trim());b.textContent="Copied"}catch{getSelection().selectAllChildren(p);b.textContent="Selected, now copy it"}
  setTimeout(()=>b.textContent="Copy the prompt",2200)};
